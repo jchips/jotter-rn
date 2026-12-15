@@ -148,6 +148,9 @@ const Router = () => {
               headerStyle: {
                 backgroundColor: COLORS.background,
               },
+              cardStyle: {
+                backgroundColor: COLORS.background,
+              },
               headerTintColor: COLORS.text2,
               animation: 'scale_from_center',
               transitionSpec: {

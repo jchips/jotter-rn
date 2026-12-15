@@ -5,7 +5,7 @@ import { Provider as ReduxProvider } from 'react-redux';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { persistQueryClient } from '@tanstack/react-query-persist-client';
-import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister'
+import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import AsyncStorage from '@react-native-async-storage/async-storage'; // used for recent notes
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
@@ -34,15 +34,15 @@ export default function App() {
 
   const asyncStoragePersister = createAsyncStoragePersister({
     storage: AsyncStorage,
-  })
+  });
 
   useEffect(() => {
     persistQueryClient({
       queryClient,
       persister: asyncStoragePersister,
-    })
+    });
     setPersistLoaded(true);
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (fontsLoaded || error) {
@@ -54,24 +54,27 @@ export default function App() {
     return null;
   }
 
-  return (fontsLoaded && persistLoaded) && (
-    <GestureHandlerRootView>
-      <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1 }} edges={['bottom']}>
-          <ThemeProvider>
-            <ReduxProvider store={store}>
-              <AuthProvider>
-                <QueryClientProvider client={queryClient}>
-                  <MarkdownProvider>
-                    <Router />
-                  </MarkdownProvider>
-                </QueryClientProvider>
-              </AuthProvider>
-            </ReduxProvider>
-          </ThemeProvider>
-        </SafeAreaView>
-      </ SafeAreaProvider>
-    </GestureHandlerRootView>
+  return (
+    fontsLoaded &&
+    persistLoaded && (
+      <GestureHandlerRootView>
+        <SafeAreaProvider>
+          <SafeAreaView style={{ flex: 1 }} edges={['bottom']}>
+            <ThemeProvider>
+              <ReduxProvider store={store}>
+                <AuthProvider>
+                  <QueryClientProvider client={queryClient}>
+                    <MarkdownProvider>
+                      <Router />
+                    </MarkdownProvider>
+                  </QueryClientProvider>
+                </AuthProvider>
+              </ReduxProvider>
+            </ThemeProvider>
+          </SafeAreaView>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    )
   );
 }
 

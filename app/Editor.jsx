@@ -294,7 +294,7 @@ const Editor = ({ navigation, route }) => {
   };
 
   return (
-    <Animated.View style={styles.container} entering={FadeInDown.duration(250)}>
+    <View style={styles.container}>
       <KeyboardAvoidingView
         behavior='height'
         style={{ flex: 1 }}
@@ -335,7 +335,7 @@ const Editor = ({ navigation, route }) => {
           />
         </View>
       </KeyboardAvoidingView>
-    </Animated.View>
+    </View>
   );
 };
 
