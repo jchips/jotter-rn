@@ -1,4 +1,11 @@
-/* Folding level 4 (VS Code, cmd/ctrl + k + 4) */
+/*
+ * Jotter
+ * Copyright (C) 2024 jrotech
+ * Licensed under the GNU General Public License v3.0.
+ * See the LICENSE file for details.
+ *
+ * Folding level 4 (VS Code, cmd/ctrl + k + 4)
+ */
 import React, { useEffect, useState } from 'react';
 import {
   StyleSheet,

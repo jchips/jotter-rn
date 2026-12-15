@@ -1,3 +1,9 @@
+/*
+ * Jotter
+ * Copyright (C) 2024 jrotech
+ * Licensed under the GNU General Public License v3.0.
+ * See the LICENSE file for details.
+ */
 import { useEffect, useState } from 'react';
 import {
   Modal,
