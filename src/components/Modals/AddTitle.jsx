@@ -24,6 +24,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { useAppStyles } from '../../styles';
 import { ROOT_FOLDER } from '../../hooks/useFolder';
 import api from '../../util/api';
+import parse from '../../util/parse';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -96,10 +97,7 @@ const AddTitle = (props) => {
     if (currentFolder === null) return;
     currentFolder = currentFolder?.data ? currentFolder.data : currentFolder;
     let path = currentFolder === ROOT_FOLDER ? [] : [ROOT_FOLDER];
-    let parsedPath =
-      typeof currentFolder.path === 'string'
-        ? JSON.parse(currentFolder.path)
-        : currentFolder.path;
+    let parsedPath = parse(currentFolder.path);
     let currentFolderPath = currentFolder !== ROOT_FOLDER ? parsedPath : path; // parse from db
     path = [...currentFolderPath];
 

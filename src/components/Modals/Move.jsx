@@ -23,6 +23,7 @@ import { FONT, FONTSIZE, useAppStyles } from '../../styles';
 import { getFolderTitle } from '../../util/getFolder';
 import { useMutation } from '@tanstack/react-query';
 import { queryClient, useAuth } from '../../contexts/AuthContext';
+import parse from '../../util/parse';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -58,10 +59,7 @@ const Move = (props) => {
         let res = await api.getAllFolders(folderId ? folderId : 'null', type);
         let formatFolders = res.data
           .map((folder) => {
-            let parsedPath =
-              typeof folder.path === 'string'
-                ? JSON.parse(folder.path)
-                : folder.path;
+            let parsedPath = parse(folder.path);
             return {
               label: folder.title,
               value: folder.id,
@@ -175,10 +173,7 @@ const Move = (props) => {
         },
         folder.id,
       );
-      let updatedFolderPath =
-        typeof res.data.path === 'string'
-          ? JSON.parse(res.data.path)
-          : res.data.path;
+      let updatedFolderPath = parse(res.data.path);
       folders?.length !== 0 &&
         getChildren(folder.id, moveToFolder, updatedFolderPath, folder.path);
       return { movedFolder: res.data, moveToFolder, folderTarget };
@@ -253,10 +248,7 @@ const Move = (props) => {
       setSaving(true);
       setError('');
       let moveToFolder = await getFolder(folderTarget.value);
-      let parsedTargetPath =
-        typeof moveToFolder.path === 'string'
-          ? JSON.parse(moveToFolder.path)
-          : moveToFolder.path;
+      let parsedTargetPath = parse(moveToFolder.path);
       switch (type) {
         case 'note':
           moveNoteMutation.mutate({ folderTarget, note, moveToFolder });
@@ -307,12 +299,8 @@ const Move = (props) => {
     orgFolderPath,
   ) => {
     let path;
-    let childPath =
-      typeof child.path === 'string' ? JSON.parse(child.path) : child.path;
-    let parsedTargetPath =
-      typeof moveToFolder.path === 'string'
-        ? JSON.parse(moveToFolder.path)
-        : moveToFolder.path;
+    let childPath = parse(child.path);
+    let parsedTargetPath = parse(moveToFolder.path);
     let index = childPath.findIndex((pathItem) => pathItem.id === folder.id);
     let updatedChildPath = childPath.slice(index + 1);
     if (orgFolderPath.length === 0 && moveToFolder) {
