@@ -1,3 +1,9 @@
+/*
+ * Jotter
+ * Copyright (C) 2024 jrotech
+ * Licensed under the GNU General Public License v3.0.
+ * See the LICENSE file for details.
+ */
 import axios from 'axios';
 import Constants from 'expo-constants';
 
@@ -28,19 +34,17 @@ const setTokenGetter = (tokenGetter) => {
  */
 const setLogoutHandler = (handler) => {
   logoutHandler = handler;
-}
+};
 
 // api (axios) interceptor for fetching jwt
-api.interceptors.request.use(
-  (apiConfig) => {
-    const token = getToken();
-    if (token) {
-      apiConfig.headers['Authorization'] = `Bearer ${token}`;
-      apiConfig.withCredentials = true;
-    }
-    return apiConfig;
+api.interceptors.request.use((apiConfig) => {
+  const token = getToken();
+  if (token) {
+    apiConfig.headers['Authorization'] = `Bearer ${token}`;
+    apiConfig.withCredentials = true;
   }
-);
+  return apiConfig;
+});
 
 // api (axios) interceptor for auto logout on errors
 api.interceptors.response.use(
@@ -52,9 +56,9 @@ api.interceptors.response.use(
       await logoutHandler();
     }
 
-    return Promise.reject(error)
-  }
-)
+    return Promise.reject(error);
+  },
+);
 
 const apiService = {
   setTokenGetter,
@@ -74,7 +78,7 @@ const apiService = {
   deleteFolder: (folderId) => api.delete(`/folder/${folderId}`),
   getConfigs: () => api.get('/config'),
   updateConfigs: (body) => api.patch('/config', body),
-  updateUser: (body, userId) => api.patch(`/update/${userId}`, body)
-}
+  updateUser: (body, userId) => api.patch(`/update/${userId}`, body),
+};
 
 export default apiService;

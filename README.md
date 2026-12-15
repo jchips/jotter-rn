@@ -16,6 +16,11 @@ TLDR: Jotter is a mobile app for Android designed for note-taking with Markdown.
 
 ## Creator & developer: jrotech
 
+## License
+
+This project is licensed under the GNU General Public License v3.0.
+See the [LICENSE](LICENSE) file for details.
+
 ## Version: 1.4.3
 
 ## Architecture
@@ -62,7 +67,7 @@ Development
 
 ## Changelog
 
-- **1.4.4** (2026-12-14, 4:45pm) - Clean-up code: added parse.js.
+- **1.4.4** (2026-12-14, 4:45pm) - Added parse.js.
 - **1.4.3** (2026-11-22, 4:30pm) - Added a button to copy note markdown text to device clipboard.
 - **1.4.2** (2026-11-21, 11:10pm) - Added a button for users to show/hide password when using auth forms.
 - **1.4.1** (2026-09-09, 12:00pm) - Added simple animations to make app feel smoother.
