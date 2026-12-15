@@ -38,6 +38,7 @@ import api from '../src/util/api';
 import { moderateScale } from '../src/util/scaling';
 import calculateHeaderLength from '../src/util/calEditorHeaderLength';
 import { FONT, FONTSIZE, useAppStyles } from '../src/styles';
+import appIcons from '../src/util/appIcons';
 
 const Editor = ({ navigation, route }) => {
   const { note } = route.params;
@@ -59,6 +60,7 @@ const Editor = ({ navigation, route }) => {
   const pendingSelection = useRef(null);
   const { app, buttons } = useAppStyles();
   const { COLORS } = useTheme();
+  const icons = appIcons(COLORS);
   const styles = styleSheet(app, buttons, COLORS);
 
   const doubleTap = Gesture.Tap()
@@ -148,9 +150,7 @@ const Editor = ({ navigation, route }) => {
               >
                 <Animated.View entering={FadeIn.duration(250)}>
                   <Image
-                    source={{
-                      uri: `https://img.icons8.com/material-outlined/100/${COLORS.themeBtnNH}/undo.png`,
-                    }}
+                    source={{ uri: icons.undo }}
                     alt='undo-button'
                     style={app.icon}
                   />
@@ -167,9 +167,7 @@ const Editor = ({ navigation, route }) => {
               >
                 <Animated.View entering={FadeIn.duration(250)}>
                   <Image
-                    source={{
-                      uri: `https://img.icons8.com/material-outlined/100/${COLORS.themeBtnNH}/redo.png`,
-                    }}
+                    source={{ uri: icons.redo }}
                     alt='redo-button'
                     style={app.icon}
                   />

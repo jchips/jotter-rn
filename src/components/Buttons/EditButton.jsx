@@ -7,10 +7,12 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useAppStyles } from '../../styles';
+import appIcons from '../../util/appIcons';
 
 const EditButton = ({ navigation, note, editBtnVisible }) => {
   const { app, buttons } = useAppStyles();
   const { COLORS } = useTheme();
+  const icons = appIcons(COLORS);
   const styles = styleSheet(buttons);
 
   // animations
@@ -30,11 +32,10 @@ const EditButton = ({ navigation, note, editBtnVisible }) => {
             scale.value = withSpring(1);
           }}
           onPress={() => navigation.navigate('Editor', { note: note })}
+          hitSlop={10}
         >
           <Image
-            source={{
-              uri: `https://img.icons8.com/material-outlined/100/${COLORS.whiteNH}/edit--v1.png`,
-            }}
+            source={{ uri: icons.edit }}
             alt='edit button'
             style={app.icon}
           />

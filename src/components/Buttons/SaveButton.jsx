@@ -5,12 +5,14 @@ import api from '../../util/api';
 import { useTheme } from '../../contexts/ThemeContext';
 import { queryClient, useAuth } from '../../contexts/AuthContext';
 import { useAppStyles } from '../../styles';
+import appIcons from '../../util/appIcons';
 
 const SaveButton = ({ note, markdown, setError, setSaved, setNoteContent }) => {
   const [saving, setSaving] = useState(false);
   const { user } = useAuth();
   const { app, buttons } = useAppStyles();
   const { COLORS } = useTheme();
+  const icons = appIcons(COLORS);
   const styles = styleSheet(buttons);
   const userId = !user?.id ? null : user.id;
 
@@ -23,7 +25,7 @@ const SaveButton = ({ note, markdown, setError, setSaved, setNoteContent }) => {
           content: markdown,
           updatedAt: Date.now(),
         },
-        noteId
+        noteId,
       );
       setNoteContent(res.data.content);
       return res.data;
@@ -34,10 +36,10 @@ const SaveButton = ({ note, markdown, setError, setSaved, setNoteContent }) => {
         (oldNotes) => {
           if (oldNotes) {
             return oldNotes.map((note) =>
-              note.id === updatedNote.id ? updatedNote : note
+              note.id === updatedNote.id ? updatedNote : note,
             );
           }
-        }
+        },
       );
       queryClient.setQueryData(['note', userId, updatedNote.id], updatedNote);
       setSaving(false);
@@ -79,13 +81,7 @@ const SaveButton = ({ note, markdown, setError, setSaved, setNoteContent }) => {
         backgroundColor: saving ? `${COLORS.subtle}` : `${COLORS.background}`,
       }}
     >
-      <Image
-        source={{
-          uri: `https://img.icons8.com/material-outlined/100/${COLORS.themeBtnNH}/save.png`,
-        }}
-        alt='save-button'
-        style={app.icon}
-      />
+      <Image source={{ uri: icons.save }} alt='save-button' style={app.icon} />
     </Pressable>
   );
 };

@@ -21,6 +21,7 @@ import formatDate from '../../util/formatDate';
 import { moderateScale } from '../../util/scaling';
 import { useAppStyles } from '../../styles';
 import { FONT, FONTSIZE, BORDER } from '../../styles';
+import appIcons from '../../util/appIcons';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -39,6 +40,7 @@ const NoteCard = (props) => {
   const popoverRef = useRef();
   const { app, POPOVER, buttons } = useAppStyles();
   const { COLORS } = useTheme();
+  const icons = appIcons(COLORS);
   const styles = styleSheet(app, COLORS);
 
   // grid
@@ -98,9 +100,7 @@ const NoteCard = (props) => {
             from={
               <Pressable>
                 <Image
-                  source={{
-                    uri: `https://img.icons8.com/material-outlined/100/${COLORS.noteBtnNH}/more.png`,
-                  }}
+                  source={{ uri: icons.noteMore }}
                   alt='more-icon'
                   style={app.icon2}
                 />
@@ -126,9 +126,7 @@ const NoteCard = (props) => {
                 }}
               >
                 <Image
-                  source={{
-                    uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/rename.png`,
-                  }}
+                  source={{ uri: icons.rename }}
                   alt='rename-icon'
                   style={app.icon2}
                 />
@@ -151,9 +149,7 @@ const NoteCard = (props) => {
                 }}
               >
                 <Image
-                  source={{
-                    uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/info--v1.png`,
-                  }}
+                  source={{ uri: icons.details }}
                   alt='details-icon'
                   style={app.icon2}
                 />
@@ -176,9 +172,7 @@ const NoteCard = (props) => {
                 }}
               >
                 <Image
-                  source={{
-                    uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/copy.png`,
-                  }}
+                  source={{ uri: icons.copy }}
                   alt='copy-icon'
                   style={app.icon2}
                 />
@@ -201,9 +195,7 @@ const NoteCard = (props) => {
                 }}
               >
                 <Image
-                  source={{
-                    uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/reorder.png`,
-                  }}
+                  source={{ uri: icons.move }}
                   alt='move-icon'
                   style={app.icon2}
                 />
@@ -226,9 +218,7 @@ const NoteCard = (props) => {
                 }}
               >
                 <Image
-                  source={{
-                    uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/trash--v1.png`,
-                  }}
+                  source={{ uri: icons.delete }}
                   alt='delete-icon'
                   style={app.icon2}
                 />

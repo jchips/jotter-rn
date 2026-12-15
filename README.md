@@ -16,11 +16,6 @@ TLDR: Jotter is a mobile app for Android designed for note-taking with Markdown.
 
 ## Creator & developer: jrotech
 
-## License
-
-This project is licensed under the GNU General Public License v3.0.
-See the [LICENSE](LICENSE) file for details.
-
 ## Version: 1.4.3
 
 ## Architecture
@@ -126,3 +121,8 @@ Development
 - [icons8](https://icons8.com/)
 - ['Inter' font by Rasmus Andersson](https://github.com/rsms/inter)
 - ['RobotoMono' Google font by Christian Robertson](https://fonts.google.com/specimen/Roboto+Mono)
+
+## License
+
+This project is licensed under the GNU General Public License v3.0.
+See the [LICENSE](LICENSE) file for details.

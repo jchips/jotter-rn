@@ -10,6 +10,7 @@ import Animated, {
   useAnimatedStyle,
   withSpring,
 } from 'react-native-reanimated';
+import appIcons from '../../util/appIcons.js';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -17,6 +18,7 @@ const AddButton = ({ setOpenAddTitle, setType }) => {
   const popoverRef = useRef();
   const { COLORS } = useTheme();
   const { app, buttons, POPOVER } = useAppStyles();
+  const icons = appIcons(COLORS);
   const styles = styleSheet(COLORS, POPOVER);
 
   // animations
@@ -34,13 +36,7 @@ const AddButton = ({ setOpenAddTitle, setType }) => {
       ref={popoverRef}
       from={
         <Pressable style={buttons.roundBtn}>
-          <Image
-            source={{
-              uri: `https://img.icons8.com/material-outlined/100/${COLORS.whiteNH}/plus-math--v1.png`,
-            }}
-            alt='add-icon'
-            style={app.icon}
-          />
+          <Image source={{ uri: icons.add }} alt='add-icon' style={app.icon} />
         </Pressable>
       }
       arrowSize={{ width: 0, height: 0 }}
@@ -67,9 +63,7 @@ const AddButton = ({ setOpenAddTitle, setType }) => {
           }}
         >
           <Image
-            source={{
-              uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/folder-invoices--v1.png`,
-            }}
+            source={{ uri: icons.folder }}
             alt='folder-icon'
             style={app.icon}
           />
@@ -92,9 +86,7 @@ const AddButton = ({ setOpenAddTitle, setType }) => {
           }}
         >
           <Image
-            source={{
-              uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/file.png`,
-            }}
+            source={{ uri: icons.note }}
             alt='note-icon'
             style={app.icon}
           />
