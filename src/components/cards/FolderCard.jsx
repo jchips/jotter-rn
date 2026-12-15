@@ -18,6 +18,7 @@ import Popover from 'react-native-popover-view';
 import { useTheme } from '../../contexts/ThemeContext';
 import { moderateScale } from '../../util/scaling';
 import { FONT, FONTSIZE, BORDER, useAppStyles } from '../../styles';
+import appIcons from '../../util/appIcons';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -36,8 +37,9 @@ const FolderCard = (props) => {
   const popoverRef = useRef();
   const { COLORS } = useTheme();
   const { app, buttons, POPOVER } = useAppStyles();
-  const styles = styleSheet(app, COLORS);
   const { width: screenWidth } = useWindowDimensions();
+  const styles = styleSheet(app, COLORS);
+  const icons = appIcons(COLORS);
 
   // grid
   const itemWidth =
@@ -83,9 +85,7 @@ const FolderCard = (props) => {
       >
         <View style={styles.h1Container}>
           <Image
-            source={{
-              uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/folder-invoices--v1.png`,
-            }}
+            source={{ uri: icons.folder }}
             alt='folder-icon'
             style={app.icon2}
           />
@@ -98,9 +98,7 @@ const FolderCard = (props) => {
           from={
             <Pressable>
               <Image
-                source={{
-                  uri: `https://img.icons8.com/material-outlined/100/${COLORS.themeBtnNH}/more.png`,
-                }}
+                source={{ uri: icons.folderMore }}
                 alt='more-icon'
                 style={app.icon2}
               />
@@ -129,9 +127,7 @@ const FolderCard = (props) => {
               }}
             >
               <Image
-                source={{
-                  uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/rename.png`,
-                }}
+                source={{ uri: icons.rename }}
                 alt='rename-icon'
                 style={app.icon2}
               />
@@ -154,9 +150,7 @@ const FolderCard = (props) => {
               }}
             >
               <Image
-                source={{
-                  uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/info--v1.png`,
-                }}
+                source={{ uri: icons.details }}
                 alt='details-icon'
                 style={app.icon2}
               />
@@ -179,9 +173,7 @@ const FolderCard = (props) => {
               }}
             >
               <Image
-                source={{
-                  uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/reorder.png`,
-                }}
+                source={{ uri: icons.move }}
                 alt='move-icon'
                 style={app.icon2}
               />
@@ -204,9 +196,7 @@ const FolderCard = (props) => {
               }}
             >
               <Image
-                source={{
-                  uri: `https://img.icons8.com/material-outlined/100/${COLORS.textNH}/trash--v1.png`,
-                }}
+                source={{ uri: icons.delete }}
                 alt='delete-icon'
                 style={app.icon2}
               />

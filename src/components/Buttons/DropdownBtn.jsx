@@ -1,9 +1,11 @@
 import { StyleSheet, View, Text, Image } from 'react-native';
 import { moderateScale } from '../../util/scaling';
 import { FONT, FONTSIZE, BORDER, useAppStyles } from '../../styles';
+import appIcons from '../../util/appIcons';
 
 const DropdownBtn = (selectedItem, isOpened, text, saving, width, COLORS) => {
   const { app } = useAppStyles();
+  const icons = appIcons(COLORS);
   const styles = styleSheet(COLORS);
   return (
     <View
@@ -18,17 +20,13 @@ const DropdownBtn = (selectedItem, isOpened, text, saving, width, COLORS) => {
       </Text>
       {!isOpened ? (
         <Image
-          source={{
-            uri: `https://img.icons8.com/material-outlined/100/${COLORS.themeBtnNH}/expand-arrow--v1.png`,
-          }}
+          source={{ uri: icons.expandArrow }}
           alt='dropdown arrow'
           style={app.icon}
         />
       ) : (
         <Image
-          source={{
-            uri: `https://img.icons8.com/material-outlined/100/${COLORS.themeBtnNH}/collapse-arrow.png`,
-          }}
+          source={{ uri: icons.collapseArrow }}
           alt='dropdown arrow'
           style={app.icon}
         />

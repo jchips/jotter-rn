@@ -18,12 +18,12 @@ const COMMON_COLORS = {
 };
 
 const NO_HASH = {
-  textNH: '646cff',
+  textNH: '646cff', // not using
   warningYellowNH: 'eed202',
   dangerNH: 'dc3545',
-  whiteNH: 'f9fafb',
+  whiteNH: 'f9fafb', // not using
   offWhiteNH: 'e4e4e7',
-  blackNH: '09090B',
+  blackNH: '09090B', // not using
   subtleTextNH: '6B7280',
 };
 
@@ -43,8 +43,8 @@ const light = {
   mutedBtn: COMMON_COLORS.mutedBlack,
   placeHolderText: '#6B7280',
   block: '#F5F5F5', // markdown block
-  themeBtnNH: NO_HASH.blackNH,
-  noteBtnNH: NO_HASH.blackNH,
+  themeBtn: COMMON_COLORS.black,
+  noteMoreBtn: COMMON_COLORS.black,
   errAlert: '#fee2e2',
   errText: '#991919',
   ...COMMON_COLORS,
@@ -67,8 +67,8 @@ const dark = {
   mutedBtn: COMMON_COLORS.mutedPurple,
   placeHolderText: '#9CA3AF',
   block: COMMON_COLORS.cardBgDark, // markdown block
-  themeBtnNH: NO_HASH.textNH,
-  noteBtnNH: NO_HASH.offWhiteNH,
+  themeBtn: COMMON_COLORS.themePurpleText,
+  noteMoreBtn: COMMON_COLORS.offWhite,
   errAlert: '#300c0c',
   errText: '#fca5a5',
   ...COMMON_COLORS,
