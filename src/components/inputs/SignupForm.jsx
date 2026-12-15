@@ -215,7 +215,6 @@ const SignupForm = () => {
               <ShowPassTextButton
                 showPass={showConfirmPass}
                 setShowPass={setShowConfirmPass}
-                color={COLORS.textNH}
               />
             </View>
           )}

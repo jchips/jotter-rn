@@ -27,6 +27,7 @@ import Settings from '../../app/Settings.jsx';
 import { moderateScale } from '../util/scaling.js';
 import { getFolderTitle } from '../util/getFolder.js';
 import { FONT, FONTSIZE, BORDER, useAppStyles } from '../styles';
+import parse from '../util/parse.js';
 
 const Drawer = createDrawerNavigator();
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -56,10 +57,7 @@ function DrawerNav({ navigation }) {
     if (folder?.id) {
       setCurrentFolder(folder);
       const formatPath = async () => {
-        let currentFolderPath =
-          typeof folder.path === 'string'
-            ? JSON.parse(folder.path)
-            : folder.path;
+        let currentFolderPath = parse(folder.path);
         const pathWithTitles = await currentFolderPath.reduce(
           async (accPromise, item) => {
             const acc = await accPromise;
